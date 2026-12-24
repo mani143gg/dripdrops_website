@@ -155,6 +155,27 @@
     startAuto();
   }
 
+  // Populate photo strips (e.g. on About) from the same work gallery manifest
+  var strips = document.querySelectorAll('[data-gallery-thumbs]');
+  if (strips.length && galleryData.length) {
+    strips.forEach(function (strip, s) {
+      var count = Math.min(7, galleryData.length);
+      for (var i = 0; i < count; i++) {
+        var item = galleryData[(s * count + i) % galleryData.length];
+        var button = document.createElement('button');
+        button.className = 'work-thumb';
+        button.type = 'button';
+        button.setAttribute('aria-label', 'View photo');
+        var img = document.createElement('img');
+        img.loading = 'lazy';
+        img.src = item.src;
+        img.alt = item.alt || 'Drip Drops work';
+        button.appendChild(img);
+        strip.appendChild(button);
+      }
+    });
+  }
+
   // Photo lightbox
   var images = Array.prototype.slice.call(
     document.querySelectorAll('.work-thumb img, .photo-grid img, .lightbox-target, .carousel-slide img')
