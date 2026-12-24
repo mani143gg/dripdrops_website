@@ -305,6 +305,9 @@ button { font: inherit; }
 .work-thumb:hover img { transform: scale(1.06); }
 
 /* ---------- 3D work carousel ---------- */
+.carousel-3d { display: none; }
+.work-section.has-carousel .work-thumbs[data-gallery-fallback] { display: none; }
+.work-section.has-carousel .carousel-3d { display: block; }
 .carousel-3d {
   --slide-w: 420px;
   --slide-h: 280px;
