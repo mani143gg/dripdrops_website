@@ -76,16 +76,17 @@ for (const page of ['index.html', 'gallery.html']) {
   fs.writeFileSync(file, html);
 }
 
-// Static photo strips on about.html so they never depend on JS.
+// Static photo strip on about.html ("WE BELIEVE") so it never depends on JS.
+// The "A article in newspaper" section is intentionally left untouched.
 const aboutFile = path.join(root, 'about.html');
 let about = fs.readFileSync(aboutFile, 'utf8');
-let stripIndex = 0;
-about = about.replace(/<div class="work-thumbs"[^>]*data-gallery-thumbs[^>]*><\/div>/g, () => {
-  const items = images.slice(stripIndex * 7, stripIndex * 7 + 7);
-  stripIndex++;
-  return gridHtml(items);
-});
-fs.writeFileSync(aboutFile, about);
+const stripStart = '<!-- ABOUT_STRIP_START -->';
+const stripEnd = '<!-- ABOUT_STRIP_END -->';
+const stripRe = new RegExp(stripStart + '[\\s\\S]*?' + stripEnd);
+if (stripRe.test(about)) {
+  about = about.replace(stripRe, stripStart + '\n' + gridHtml(images.slice(0, 7)) + '\n        ' + stripEnd);
+  fs.writeFileSync(aboutFile, about);
+}
 
 // Content-hash asset URLs so GitHub Pages' browser cache never serves stale JS/CSS.
 const hash = file => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 10);
