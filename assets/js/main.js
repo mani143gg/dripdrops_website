@@ -157,8 +157,9 @@
   }
 
   // Photo lightbox
+  var lightboxSelector = '.work-thumb img, .photo-grid img, .lightbox-target, .carousel-slide img, .ig-slide img';
   var images = Array.prototype.slice.call(
-    document.querySelectorAll('.work-thumb img, .photo-grid img, .lightbox-target, .carousel-slide img')
+    document.querySelectorAll(lightboxSelector)
   ).filter(function (img) {
     return !document.querySelector('.work-section.has-carousel') || !img.closest('[data-gallery-fallback]');
   });
@@ -180,9 +181,18 @@
 
   function liveImages() {
     return Array.prototype.slice.call(
-      document.querySelectorAll('.work-thumb img, .photo-grid img, .lightbox-target, .carousel-slide img')
-    ).filter(function (img) { return img.isConnected; });
+      document.querySelectorAll(lightboxSelector)
+    ).filter(function (img) {
+      return img.isConnected &&
+        (!document.querySelector('.work-section.has-carousel') || !img.closest('[data-gallery-fallback]'));
+    });
   }
+  window.DripDropsLightbox = {
+    openWith: function (img) {
+      var idx = liveImages().indexOf(img);
+      if (idx >= 0) open(idx);
+    }
+  };
   function show(i) {
     var imgs = liveImages();
     if (!imgs.length) return;

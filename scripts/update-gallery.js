@@ -93,9 +93,12 @@ const hash = file => crypto.createHash('sha256').update(fs.readFileSync(path.joi
 const versions = {
   'assets/css/style.css': hash('assets/css/style.css'),
   'assets/js/main.js': hash('assets/js/main.js'),
-  'assets/js/gallery-images.js': hash('assets/js/gallery-images.js')
+  'assets/js/gallery-images.js': hash('assets/js/gallery-images.js'),
+  'assets/js/posts.js': hash('assets/js/posts.js'),
+  'assets/js/booking.js': hash('assets/js/booking.js'),
+  'assets/js/admin.js': hash('assets/js/admin.js')
 };
-for (const page of ['index.html', 'about.html', 'gallery.html', 'service.html', 'contacts.html']) {
+for (const page of ['index.html', 'about.html', 'gallery.html', 'service.html', 'contacts.html', 'admin.html']) {
   const file = path.join(root, page);
   let html = fs.readFileSync(file, 'utf8');
   for (const [asset, v] of Object.entries(versions)) {

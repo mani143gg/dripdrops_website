@@ -6,7 +6,7 @@
   <title>Contacts Us | Drip Drops</title>
   <meta name="description" content="Drip Drops Micro Irrigations — micro irrigation service and supply in Trivandrum. Drip, automated, landscape, sprinkler, mist and fogger irrigation.">
   <link rel="icon" href="gallery/logo-ts1665599447.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=7194c22a9b">
+  <link rel="stylesheet" href="assets/css/style.css?v=b4e571da00">
 </head>
 <body>
 
@@ -58,6 +58,47 @@
       </div>
     </section>
 
+    <section class="booking-section" id="bookAppointment">
+      <div class="booking-card">
+        <h2 class="section-heading">Book an appointment</h2>
+        <p class="admin-muted">Pick an available slot and share your details. Our team will confirm your visit via WhatsApp.</p>
+        <div id="bookingSlots" class="booking-slots"></div>
+        <p id="bookingMessage" class="booking-note" aria-live="polite" style="display:none;"></p>
+        <form id="bookingForm" class="booking-form" style="margin-top:20px;">
+          <label class="admin-field">
+            <span>Name</span>
+            <input type="text" name="name" required placeholder="Your full name" autocomplete="name">
+          </label>
+          <label class="admin-field">
+            <span>Phone / WhatsApp number</span>
+            <input type="tel" name="phone" required placeholder="e.g. +91 9400406661" autocomplete="tel">
+          </label>
+          <label class="admin-field">
+            <span>Service required (optional)</span>
+            <select name="service">
+              <option value="">Select a service</option>
+              <option>Drip Irrigation</option>
+              <option>Automated Irrigation</option>
+              <option>Landscape Irrigation</option>
+              <option>Solar Panel Cleaning System</option>
+              <option>Rain Gun Irrigation</option>
+              <option>Hydroponics Fodder Unit</option>
+              <option>Sprinkler Irrigation</option>
+              <option>Mist Irrigation</option>
+              <option>Fogger Irrigation</option>
+              <option>Site Visit / Consultation</option>
+            </select>
+          </label>
+          <label class="admin-field">
+            <span>Message (optional)</span>
+            <textarea name="note" rows="3" placeholder="Tell us about your site or requirement"></textarea>
+          </label>
+          <button class="admin-btn" type="submit">Confirm appointment</button>
+          <p id="bookingFormMessage" class="admin-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section class="cta-section">
       <h2>We are always available to resolve your queries about Irrigation, Agri-Inputs, our Products/ Services and Technologies.</h2>
       <a class="green-button" href="mailto:contact.dripdrops@gmail.com">Contact us</a>
@@ -82,6 +123,7 @@
         </div>
         <div class="footer-contacts">
           <h3>Contacts</h3>
+          <p class="admin-small" style="margin:6px 0 0;"><a href="admin.html">Admin panel</a></p>
           <div class="footer-contact-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.5.6 3.6a1 1 0 0 1-.2 1z"/></svg><a href="tel:+919400406661">+91-9400406661,9744459991</a></div>
           <div class="footer-contact-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:contact.dripdrops@gmail.com">contact.dripdrops@gmail.com</a></div>
         </div>
@@ -89,6 +131,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=ce8edc9602"></script>
+  <script src="assets/js/main.js?v=7ab24f35ed"></script>
+  <script src="assets/js/booking.js?v=a42201089c"></script>
 </body>
 </html>

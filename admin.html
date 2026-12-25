@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel | Drip Drops</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="gallery/logo-ts1665599447.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=b4e571da00">
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand" href="index.html" aria-label="Drip Drops home">
+        <img class="brand-logo" src="gallery/logo-ts1665599447.png" alt="Drip Drops logo">
+        <img class="brand-title" src="gallery/title%20(1)-ts1665599447.png" alt="Drip Drops Micro Irrigations">
+      </a>
+      <div class="admin-header-actions">
+        <span class="admin-badge">Admin Panel</span>
+        <button id="logoutBtn" class="admin-btn admin-btn--ghost" type="button" style="display:none;">Log out</button>
+      </div>
+    </div>
+    <div class="header-tagline">A Plant In Every Drop</div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+
+      <section id="loginSection" class="admin-card admin-card--narrow">
+        <h1 class="admin-title">Admin login</h1>
+        <p class="admin-muted">Sign in to manage gallery posts, appointment slots, and bookings.</p>
+        <form id="loginForm" class="admin-form">
+          <label class="admin-field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" required placeholder="Enter admin password">
+          </label>
+          <button class="admin-btn" type="submit">Sign in</button>
+          <p id="loginMessage" class="admin-message" aria-live="polite"></p>
+        </form>
+        <p class="admin-muted admin-small">Password is set by <code>ADMIN_PASSWORD</code> in <code>.env</code> on the server.</p>
+      </section>
+
+      <div id="dashboard" class="admin-dashboard" style="display:none;">
+
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <p class="admin-eyebrow">Gallery</p>
+              <h2 class="admin-title">Create a post</h2>
+              <p class="admin-muted">Upload one or more images and add a description. Posts appear in the Gallery page "Latest updates" section.</p>
+            </div>
+          </div>
+          <form id="postForm" class="admin-form">
+            <label class="admin-field">
+              <span>Images</span>
+              <input id="postImages" type="file" name="images" accept="image/*" multiple required>
+            </label>
+            <div id="postPreview" class="admin-preview" aria-live="polite"></div>
+            <label class="admin-field">
+              <span>Description</span>
+              <textarea name="description" rows="4" required placeholder="Write a description for this post..."></textarea>
+            </label>
+            <button class="admin-btn" type="submit">Publish post</button>
+            <p id="postMessage" class="admin-message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <p class="admin-eyebrow">Gallery</p>
+              <h2 class="admin-title">Published posts</h2>
+            </div>
+            <button id="refreshPostsBtn" class="admin-btn admin-btn--ghost" type="button">Refresh</button>
+          </div>
+          <div id="postsList" class="admin-posts-list"></div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <p class="admin-eyebrow">Appointments</p>
+              <h2 class="admin-title">Availability slots</h2>
+              <p class="admin-muted">Add slots customers can book. Toggle availability or delete slots you no longer offer.</p>
+            </div>
+            <button id="refreshSlotsBtn" class="admin-btn admin-btn--ghost" type="button">Refresh</button>
+          </div>
+          <form id="slotForm" class="admin-form admin-form--inline">
+            <label class="admin-field">
+              <span>Date</span>
+              <input type="date" name="date" required>
+            </label>
+            <label class="admin-field">
+              <span>Time</span>
+              <input type="time" name="time" required>
+            </label>
+            <label class="admin-field admin-field--grow">
+              <span>Label (optional)</span>
+              <input type="text" name="label" placeholder="e.g. Site visit / Consultation">
+            </label>
+            <button class="admin-btn" type="submit">Add slot</button>
+          </form>
+          <p id="slotMessage" class="admin-message" aria-live="polite"></p>
+          <div id="slotsList" class="admin-slots-list"></div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <p class="admin-eyebrow">Appointments</p>
+              <h2 class="admin-title">Bookings</h2>
+              <p class="admin-muted">New bookings appear here. When WhatsApp is configured, the backend also sends a WhatsApp message for each booking.</p>
+            </div>
+            <button id="refreshBookingsBtn" class="admin-btn admin-btn--ghost" type="button">Refresh</button>
+          </div>
+          <div id="bookingsList" class="admin-bookings-list"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel">
+      <div class="container footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html">
+            <img class="brand-logo" src="gallery/logo-ts1665599447.png" alt="Drip Drops logo">
+            <img class="brand-title" src="gallery/title%20(1)-ts1665599447.png" alt="Drip Drops Micro Irrigations">
+          </a>
+          <p>Admin panel for managing gallery posts and appointment bookings.</p>
+        </div>
+        <div class="footer-contacts">
+          <h3>Contacts</h3>
+          <div class="footer-contact-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.5.6 3.6a1 1 0 0 1-.2 1z"/></svg><a href="tel:+919400406661">+91-9400406661,9744459991</a></div>
+          <div class="footer-contact-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:contact.dripdrops@gmail.com">contact.dripdrops@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/admin.js?v=a4d6f274bc"></script>
+</body>
+</html>
