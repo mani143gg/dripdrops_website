@@ -906,6 +906,12 @@ button { font: inherit; }
   border-color: var(--olive);
   color: #1c1c1c;
 }
+.booking-slot-admin {
+  display: block;
+  margin-top: 3px;
+  font: 400 11px/1.2 'Open Sans', Arial, sans-serif;
+  opacity: .8;
+}
 .booking-empty { font: 400 15px/1.5 'Open Sans', Arial, sans-serif; color: #777; }
 .booking-note {
   margin-top: 14px;
@@ -962,7 +968,7 @@ button { font: inherit; }
 .admin-field { display: grid; gap: 6px; }
 .admin-field > span { font: 700 13px/1.3 'Open Sans', Arial, sans-serif; color: #444; }
 .admin-field--grow { flex: 1 1 220px; }
-.admin-field input, .admin-field textarea {
+.admin-field input, .admin-field textarea, .admin-field select {
   width: 100%;
   box-sizing: border-box;
   padding: 10px 12px;
@@ -972,7 +978,7 @@ button { font: inherit; }
   color: #222;
   background: #fbfdf9;
 }
-.admin-field input:focus, .admin-field textarea:focus {
+.admin-field input:focus, .admin-field textarea:focus, .admin-field select:focus {
   outline: 2px solid rgba(150, 191, 0, .55);
   border-color: var(--olive);
 }
@@ -998,7 +1004,22 @@ button { font: inherit; }
 .admin-preview { display: flex; flex-wrap: wrap; gap: 8px; }
 .admin-preview img { width: 86px; height: 66px; object-fit: cover; border-radius: 6px; border: 1px solid #dce5d6; }
 .admin-empty { margin: 0; padding: 14px 0; color: #777; font: 400 14px/1.5 'Open Sans', Arial, sans-serif; }
-.admin-posts-list, .admin-slots-list, .admin-bookings-list { display: grid; gap: 12px; }
+.admin-posts-list, .admin-slots-list, .admin-bookings-list, .admin-admins-list { display: grid; gap: 12px; }
+.admin-blocked {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: #fbe9e7;
+  color: #b0392b;
+  font: 700 11px/1.4 'Open Sans', Arial, sans-serif;
+}
+.admin-card code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #eef3e9;
+  font: 600 12px/1.4 'Courier New', monospace;
+  color: var(--green-dark);
+}
 .admin-post-item {
   display: flex;
   align-items: center;

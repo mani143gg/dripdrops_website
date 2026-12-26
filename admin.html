@@ -6,7 +6,7 @@
   <title>Admin Panel | Drip Drops</title>
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="gallery/logo-ts1665599447.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=b4e571da00">
+  <link rel="stylesheet" href="assets/css/style.css?v=d0d03d32bc">
 </head>
 <body class="admin-body">
   <header class="site-header">
@@ -80,8 +80,39 @@
           <div class="admin-card-head">
             <div>
               <p class="admin-eyebrow">Appointments</p>
+              <h2 class="admin-title">Admin availability</h2>
+              <p class="admin-muted">Two admins handle service appointments. Mark a date unavailable here — or send <code id="keywordUnavailable">UNAVAILABLE</code> (or <code id="keywordUnavailableDated">UNAVAILABLE YYYY-MM-DD</code>) on WhatsApp from the admin's registered number. Send <code id="keywordAvailable">AVAILABLE</code> to restore it. Online slots update automatically.</p>
+            </div>
+            <button id="refreshAdminsBtn" class="admin-btn admin-btn--ghost" type="button">Refresh</button>
+          </div>
+          <form id="adminAvailabilityForm" class="admin-form admin-form--inline">
+            <label class="admin-field">
+              <span>Admin</span>
+              <select name="adminId" id="adminAvailabilitySelect"></select>
+            </label>
+            <label class="admin-field">
+              <span>Date</span>
+              <input type="date" name="date" id="adminAvailabilityDate" required>
+            </label>
+            <label class="admin-field">
+              <span>Status</span>
+              <select name="available" id="adminAvailabilityStatus">
+                <option value="true">Available</option>
+                <option value="false">Unavailable</option>
+              </select>
+            </label>
+            <button class="admin-btn" type="submit">Update status</button>
+          </form>
+          <p id="adminAvailabilityMessage" class="admin-message" aria-live="polite"></p>
+          <div id="adminsList" class="admin-admins-list"></div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <p class="admin-eyebrow">Appointments</p>
               <h2 class="admin-title">Availability slots</h2>
-              <p class="admin-muted">Add slots customers can book. Toggle availability or delete slots you no longer offer.</p>
+              <p class="admin-muted">Add slots customers can book. Assign a specific admin or leave as "Any available admin". Slots on a date when the assigned admin (or both admins) are unavailable are hidden online.</p>
             </div>
             <button id="refreshSlotsBtn" class="admin-btn admin-btn--ghost" type="button">Refresh</button>
           </div>
@@ -97,6 +128,12 @@
             <label class="admin-field admin-field--grow">
               <span>Label (optional)</span>
               <input type="text" name="label" placeholder="e.g. Site visit / Consultation">
+            </label>
+            <label class="admin-field">
+              <span>Assigned admin</span>
+              <select name="adminId" id="slotAdminSelect">
+                <option value="">Any available admin</option>
+              </select>
             </label>
             <button class="admin-btn" type="submit">Add slot</button>
           </form>
@@ -139,6 +176,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/admin.js?v=a4d6f274bc"></script>
+  <script src="assets/js/admin.js?v=14a8900b14"></script>
 </body>
 </html>

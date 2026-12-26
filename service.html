@@ -6,7 +6,7 @@
   <title>Service | Drip Drops</title>
   <meta name="description" content="Drip Drops Micro Irrigations — micro irrigation service and supply in Trivandrum. Drip, automated, landscape, sprinkler, mist and fogger irrigation.">
   <link rel="icon" href="gallery/logo-ts1665599447.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=b4e571da00">
+  <link rel="stylesheet" href="assets/css/style.css?v=d0d03d32bc">
 </head>
 <body>
 
@@ -66,6 +66,50 @@
             <p>Real-time monitoring and control of irrigation systems through web-based platforms for seamless management.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="bookService">
+      <div class="booking-card">
+        <h2 class="section-heading">Book a service</h2>
+        <p class="admin-muted">Choose an available slot and tell us what you need. Slots reflect our two admins' live availability — updated from the admin panel or when an admin sends an availability message on WhatsApp. We confirm every booking via WhatsApp.</p>
+        <div id="bookingSlots" class="booking-slots"></div>
+        <p id="bookingMessage" class="booking-note" aria-live="polite" style="display:none;"></p>
+        <form id="bookingForm" class="booking-form" style="margin-top:20px;">
+          <label class="admin-field">
+            <span>Name</span>
+            <input type="text" name="name" required placeholder="Your full name" autocomplete="name">
+          </label>
+          <label class="admin-field">
+            <span>Phone / WhatsApp number</span>
+            <input type="tel" name="phone" required placeholder="e.g. +91 9400406661" autocomplete="tel">
+          </label>
+          <label class="admin-field">
+            <span>Service required</span>
+            <select name="service" required>
+              <option value="">Select a service</option>
+              <option>Drip Installation</option>
+              <option>Timer Setup</option>
+              <option>Web Monitoring</option>
+              <option>DRIP IRRIGATION</option>
+              <option>AUTOMATED IRRIGATION</option>
+              <option>LANDSCAPE IRRIGATION</option>
+              <option>SOLAR PANEL CLEANING SYSTEM</option>
+              <option>RAIN GUN IRRIGATION</option>
+              <option>HYDROPONICS FODDER UNIT</option>
+              <option>SPRINKLER IRRIGATION</option>
+              <option>MIST IRRIGATION</option>
+              <option>FOGGER IRRIGATION</option>
+              <option>Site Visit / Consultation</option>
+            </select>
+          </label>
+          <label class="admin-field">
+            <span>Message (optional)</span>
+            <textarea name="note" rows="3" placeholder="Tell us about your site or requirement"></textarea>
+          </label>
+          <button class="admin-btn" type="submit">Book this service</button>
+          <p id="bookingFormMessage" class="admin-message" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
@@ -143,5 +187,6 @@
   </footer>
 
   <script src="assets/js/main.js?v=7ab24f35ed"></script>
+  <script src="assets/js/booking.js?v=4af28c6d50"></script>
 </body>
 </html>

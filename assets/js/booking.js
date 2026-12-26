@@ -32,7 +32,8 @@
         }
         slotsWrap.innerHTML = slots.map(function (s) {
           return '<button class="booking-slot' + (s.id === selectedId ? ' is-selected' : '') + '" type="button" data-slot-id="' + esc(s.id) + '">' +
-            esc(fmtDate(s.date)) + ' · ' + esc(s.time) + (s.label ? ' · ' + esc(s.label) : '') + '</button>';
+            esc(fmtDate(s.date)) + ' · ' + esc(s.time) + (s.label ? ' · ' + esc(s.label) : '') +
+            (s.adminName ? '<span class="booking-slot-admin">' + esc(s.adminName) + '</span>' : '') + '</button>';
         }).join('');
       })
       .catch(function () {
@@ -71,7 +72,7 @@
       });
       var data = await res.json().catch(function () { return {}; });
       if (!res.ok) throw new Error(data.error || 'Booking failed');
-      formMsg.textContent = 'Booking confirmed! Our team will contact you on WhatsApp.';
+      formMsg.textContent = 'Booking confirmed' + (data.booking && data.booking.adminName ? ' with ' + data.booking.adminName : '') + '! Our team will contact you on WhatsApp.';
       form.reset();
       selectedId = '';
       loadSlots();

@@ -32,6 +32,7 @@
     loginSection.style.display = 'none';
     dashboard.style.display = '';
     logoutBtn.style.display = '';
+    loadAdmins();
     loadPosts();
     loadSlots();
     loadBookings();
@@ -124,6 +125,85 @@
   });
   $('#refreshPostsBtn').addEventListener('click', loadPosts);
 
+  // --- Admin availability ---
+  var adminsCache = [];
+  function fillAdminSelects() {
+    var options = adminsCache.map(function (a) {
+      return '<option value="' + esc(a.id) + '">' + esc(a.name) + (a.phone ? ' (' + esc(a.phone) + ')' : '') + '</option>';
+    }).join('');
+    $('#adminAvailabilitySelect').innerHTML = options;
+    $('#slotAdminSelect').innerHTML = '<option value="">Any available admin</option>' + options;
+  }
+
+  function loadAdmins() {
+    api('/api/admin/admins').then(function (data) {
+      adminsCache = data.admins || [];
+      fillAdminSelects();
+      if (data.keywords) {
+        $('#keywordUnavailable').textContent = data.keywords.unavailable;
+        $('#keywordUnavailableDated').textContent = data.keywords.unavailable + ' YYYY-MM-DD';
+        $('#keywordAvailable').textContent = data.keywords.available;
+      }
+      if (!$('#adminAvailabilityDate').value) $('#adminAvailabilityDate').value = data.today || '';
+      var list = $('#adminsList');
+      list.innerHTML = adminsCache.map(function (a) {
+        var dates = a.unavailableDates || [];
+        return '<div class="admin-slot-row">' +
+          '<div>' +
+            '<strong>' + esc(a.name) + '</strong>' +
+            '<div class="admin-muted admin-small">' + (a.phone ? 'WhatsApp: ' + esc(a.phone) : 'No WhatsApp number configured (ADMIN_' + (a.id === 'admin-1' ? '1' : '2') + '_PHONE)') + '</div>' +
+            '<div class="admin-small ' + (dates.length ? 'admin-ok' : 'admin-muted') + '">' +
+              (dates.length ? 'Unavailable on: ' + dates.map(function (d) { return esc(fmtDate(d + 'T00:00:00')); }).join(', ') : 'Available on all dates') +
+            '</div>' +
+          '</div>' +
+          '<div class="admin-slot-actions">' +
+            '<button class="admin-btn admin-btn--small ' + (dates.length ? 'admin-btn--ghost' : '') + '" type="button" data-admin-date="' + esc(a.id) + '">Toggle today</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }).catch(function (err) { $('#adminsList').innerHTML = '<p class="admin-empty">' + esc(err.message) + '</p>'; });
+  }
+
+  $('#adminAvailabilityForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var msg = $('#adminAvailabilityMessage');
+    msg.textContent = 'Updating...';
+    try {
+      var id = e.target.elements.adminId.value;
+      var date = e.target.elements.date.value;
+      var available = e.target.elements.available.value === 'true';
+      await api('/api/admin/admins/' + encodeURIComponent(id) + '/availability', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date: date, available: available })
+      });
+      msg.textContent = 'Status updated. Online slots refreshed.';
+      loadAdmins();
+      loadSlots();
+    } catch (err) { msg.textContent = err.message; }
+  });
+
+  $('#adminsList').addEventListener('click', async function (e) {
+    var btn = e.target.closest('[data-admin-date]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-admin-date');
+    var admins = await api('/api/admin/admins').catch(function () { return { admins: adminsCache, today: '' }; });
+    var today = admins.today || $('#adminAvailabilityDate').value || '';
+    var admin = (admins.admins || adminsCache).find(function (a) { return a.id === id; });
+    if (!admin) return;
+    try {
+      await api('/api/admin/admins/' + encodeURIComponent(id) + '/availability', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date: today, available: !(admin.unavailableDates || []).includes(today) })
+      });
+      $('#adminAvailabilityDate').value = today;
+      loadAdmins();
+      loadSlots();
+    } catch (err) { alert(err.message); }
+  });
+  $('#refreshAdminsBtn').addEventListener('click', function () { loadAdmins(); loadSlots(); });
+
   // --- Slots ---
   $('#slotForm').addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -134,12 +214,17 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          date: e.target.date.value,
-          time: e.target.time.value,
-          label: e.target.label.value
+          date: e.target.elements.date.value,
+          time: e.target.elements.time.value,
+          label: e.target.elements.label.value,
+          adminId: e.target.elements.adminId.value
         })
       });
       e.target.reset();
+      $('#slotAdminSelect').innerHTML = '<option value="">Any available admin</option>' +
+        adminsCache.map(function (a) {
+          return '<option value="' + esc(a.id) + '">' + esc(a.name) + (a.phone ? ' (' + esc(a.phone) + ')' : '') + '</option>';
+        }).join('');
       msg.textContent = 'Slot added.';
       loadSlots();
     } catch (err) { msg.textContent = err.message; }
@@ -153,12 +238,17 @@
         return;
       }
       list.innerHTML = data.slots.map(function (s) {
+        var statusText = s.adminUnavailable
+          ? 'Admin unavailable'
+          : (s.available ? 'Available' : 'Booked / Unavailable');
         return '<div class="admin-slot-row">' +
           '<div class="admin-slot-when"><strong>' + esc(fmtDate(s.date + 'T00:00:00')) + '</strong> · ' + esc(s.time) +
-            (s.label ? ' <span class="admin-muted">(' + esc(s.label) + ')</span>' : '') + '</div>' +
+            (s.label ? ' <span class="admin-muted">(' + esc(s.label) + ')</span>' : '') +
+            ' <span class="admin-muted admin-small">· ' + esc(s.adminName || 'Any available admin') + '</span>' +
+            (s.adminUnavailable ? ' <span class="admin-blocked">Hidden online</span>' : '') + '</div>' +
           '<div class="admin-slot-actions">' +
-            '<button class="admin-btn admin-btn--small ' + (s.available ? '' : 'admin-btn--ghost') + '" type="button" data-toggle-slot="' + esc(s.id) + '" data-available="' + (s.available ? '1' : '0') + '">' +
-              (s.available ? 'Available' : 'Booked / Unavailable') + '</button>' +
+            '<button class="admin-btn admin-btn--small ' + (s.available && !s.adminUnavailable ? '' : 'admin-btn--ghost') + '" type="button" data-toggle-slot="' + esc(s.id) + '" data-available="' + (s.available ? '1' : '0') + '">' +
+              esc(statusText) + '</button>' +
             '<button class="admin-btn admin-btn--small admin-btn--danger" type="button" data-delete-slot="' + esc(s.id) + '">Delete</button>' +
           '</div>' +
         '</div>';
@@ -203,6 +293,7 @@
             '<div class="admin-muted admin-small">' +
               esc(fmtDate((b.date || '') + 'T00:00:00')) + ' ' + esc(b.time || '') +
               (b.service ? ' · ' + esc(b.service) : '') +
+              (b.adminName ? ' · ' + esc(b.adminName) : '') +
               (b.note ? ' · ' + esc(b.note) : '') +
             '</div>' +
             '<div class="admin-small ' + (wa.sent ? 'admin-ok' : 'admin-muted') + '">' + esc(waText) + '</div>' +
