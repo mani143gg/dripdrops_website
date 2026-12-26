@@ -31,7 +31,8 @@ Admin panel: `http://localhost:3000/admin.html`. Data is stored in `data/*.json`
 - **Bookings**: view customer bookings, assigned admin, and WhatsApp delivery status.
 
 ### Customer booking
-- `service.html` ("Book a service") and `contacts.html` ("Book an appointment") show only currently bookable slots, with the assigned admin's name. On booking, the backend marks the slot unavailable, assigns an admin, and sends a WhatsApp message via Meta WhatsApp Cloud API (`WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TO` in `.env`).
+- `service.html` ("Book a service") and `contacts.html` ("Book an appointment") include an interactive month calendar driven by `GET /api/calendar` and `GET /api/slots?available=1`. Dates with bookable slots are selectable; dates where admins are blocked (via the admin panel or WhatsApp keyword), fully booked, or have no slots are disabled with a reason shown on hover. Selecting a date shows its available times with the assigned admin's name.
+- On booking, the backend marks the slot unavailable, assigns an admin, and sends a WhatsApp message via Meta WhatsApp Cloud API (`WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TO` in `.env`).
 
 ### WhatsApp setup (backend)
 In `.env`, set:

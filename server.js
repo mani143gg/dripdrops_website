@@ -258,6 +258,44 @@ app.get('/api/availability', (_req, res) => {
   });
 });
 
+// Calendar view for customers: dates with bookable slots, and disabled dates when admins block them.
+app.get('/api/calendar', (req, res) => {
+  const today = todayIst();
+  function addDays(iso, n) {
+    const d = new Date(iso + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  const from = /^\d{4}-\d{2}-\d{2}$/.test(req.query.from || '') && req.query.from >= today ? req.query.from : today;
+  const to = /^\d{4}-\d{2}-\d{2}$/.test(req.query.to || '') ? req.query.to : addDays(from, 90);
+  const admins = getAdmins();
+  const slots = readJson('slots.json', []).map(normalizeSlot);
+  const days = [];
+  for (let date = from; date <= to && days.length < 366; date = addDays(date, 1)) {
+    const daySlots = slots.filter((s) => s.date === date).map((s) => enrichSlot(s, admins));
+    const bookable = daySlots.filter((s) => s.available && !s.adminUnavailable);
+    const blockedAdminNames = admins.filter((a) => a.unavailableDates.includes(date)).map((a) => a.name);
+    let status = 'empty';
+    if (bookable.length) status = 'available';
+    else if (blockedAdminNames.length === admins.length || daySlots.some((s) => s.adminUnavailable)) status = 'blocked';
+    days.push({
+      date,
+      status,
+      bookableCount: bookable.length,
+      blockedAdmins: blockedAdminNames,
+      reason: blockedAdminNames.length === admins.length ? 'Admins unavailable'
+        : (blockedAdminNames.length ? blockedAdminNames.join(', ') + ' unavailable' : (bookable.length ? '' : (daySlots.length ? 'Fully booked' : 'No slots')))
+    });
+  }
+  res.json({
+    today,
+    from,
+    to,
+    days,
+    admins: admins.map((a) => ({ id: a.id, name: a.name, unavailableDates: a.unavailableDates }))
+  });
+});
+
 app.get('/api/admin/admins', requireAdmin, (_req, res) => {
   res.json({
     admins: getAdmins(),
