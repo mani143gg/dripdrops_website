@@ -276,8 +276,15 @@ app.get('/api/calendar', (req, res) => {
     const bookable = daySlots.filter((s) => s.available && !s.adminUnavailable);
     const blockedAdminNames = admins.filter((a) => a.unavailableDates.includes(date)).map((a) => a.name);
     let status = 'empty';
-    if (bookable.length) status = 'available';
-    else if (blockedAdminNames.length === admins.length || daySlots.some((s) => s.adminUnavailable)) status = 'blocked';
+    if (bookable.length) {
+      status = 'available';
+    } else if (blockedAdminNames.length === admins.length || daySlots.some((s) => s.adminUnavailable)) {
+      status = 'blocked'; // admin-marked unavailable
+    } else if (daySlots.length > 0) {
+      status = 'booked'; // slots exist but all booked
+    } else {
+      status = 'empty'; // no slots configured
+    }
     days.push({
       date,
       status,

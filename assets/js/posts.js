@@ -102,7 +102,8 @@
     return article;
   }
 
-  fetch('/api/posts', { headers: { 'Accept': 'application/json' } })
+  var API = (window.DRIPDROPS_CONFIG && window.DRIPDROPS_CONFIG.API_BASE) || '';
+  fetch(API + '/api/posts', { headers: { 'Accept': 'application/json' } })
     .then(function (res) {
       if (!res.ok) throw new Error('API unavailable');
       return res.json();

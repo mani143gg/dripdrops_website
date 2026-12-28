@@ -1,0 +1,27 @@
+name = "dripdrops-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# D1 database: create with `npx wrangler d1 create dripdrops-db`, then paste the database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "dripdrops-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# R2 bucket for uploaded gallery post images: create with `npx wrangler r2 bucket create dripdrops-uploads`.
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "dripdrops-uploads"
+
+# Public vars (non-secret). Set secrets with `npx wrangler secret put <NAME>`:
+# ADMIN_PASSWORD, SESSION_SECRET, WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID,
+# WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN, ADMIN_1_PHONE, ADMIN_2_PHONE
+[vars]
+# Comma-separated Vercel origins when frontend and API are on different domains:
+# ALLOWED_ORIGINS = "https://your-project.vercel.app"
+ADMIN_1_NAME = "Admin 1"
+ADMIN_2_NAME = "Admin 2"
+ADMIN_UNAVAILABLE_TEXT = "UNAVAILABLE"
+ADMIN_AVAILABLE_TEXT = "AVAILABLE"
+WHATSAPP_TO = "919400406661"

@@ -11,8 +11,13 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  var API_BASE = (window.DRIPDROPS_CONFIG && window.DRIPDROPS_CONFIG.API_BASE) || '';
   async function api(url, options) {
-    var res = await fetch(url, options || {});
+    var opts = options || {};
+    var res = await fetch(API_BASE + url, Object.assign({}, opts, {
+      credentials: opts.credentials || 'include',
+      headers: Object.assign({}, opts.headers || {})
+    }));
     var data = await res.json().catch(function () { return {}; });
     if (!res.ok) throw new Error(data.error || 'Request failed (' + res.status + ')');
     return data;

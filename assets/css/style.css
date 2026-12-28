@@ -975,7 +975,8 @@ button { font: inherit; }
 .cal-day--pad { pointer-events: none; }
 .cal-day--available { background: #eef7e8; border-color: #cfe0c5; color: var(--green-dark); }
 .cal-day--available:hover { background: var(--lime); color: #1c1c1c; }
-.cal-day--blocked { background: #f9e9e6; color: #b9a5a1; text-decoration: line-through; cursor: not-allowed; }
+.cal-day--blocked { background: #f9e9e6; border-color: #e8c7c0; color: #b35a4a; text-decoration: line-through; cursor: not-allowed; }
+.cal-day--booked { background: #fff7e0; border-color: #ecdca4; color: #9a7b00; cursor: not-allowed; }
 .cal-day--empty { color: #b7beb4; cursor: not-allowed; }
 .cal-day:disabled { cursor: not-allowed; }
 .cal-day--today { border-color: var(--olive); }
@@ -1005,6 +1006,7 @@ button { font: inherit; }
 .cal-legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 .cal-legend-dot--available { background: #eef7e8; border: 1px solid #cfe0c5; }
 .cal-legend-dot--blocked { background: #f9e9e6; border: 1px solid #e6c5be; }
+.cal-legend-dot--booked { background: #fff7e0; border: 1px solid #ecdca4; }
 .cal-legend-dot--empty { background: #f2f3f0; border: 1px solid #e1e4de; }
 .booking-note {
   margin-top: 14px;

@@ -23,8 +23,8 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function isoDate(y, m, d) {
-    return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  function isoDate(y, m, day) {
+    return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
   }
   function fmtDate(s) {
     var d = new Date((s || '') + 'T00:00:00');
@@ -79,7 +79,7 @@
     var cells = '';
     for (var i = 0; i < startWeekday; i++) cells += '<span class="cal-day cal-day--pad"></span>';
     for (var d = 1; d <= daysInMonth; d++) {
-      var iso = isoDate(viewYear, viewMonth, d - 1);
+      var iso = isoDate(viewYear, viewMonth, d);
       var info = dayMap[iso];
       var status = info ? info.status : 'empty';
       var disabled = status !== 'available' || (calRange.today && iso < calRange.today) ||
@@ -104,7 +104,8 @@
       '<div class="cal-legend">' +
         '<span><i class="cal-legend-dot cal-legend-dot--available"></i>Available</span>' +
         '<span><i class="cal-legend-dot cal-legend-dot--blocked"></i>Admin unavailable</span>' +
-        '<span><i class="cal-legend-dot cal-legend-dot--empty"></i>No slots / booked</span>' +
+        '<span><i class="cal-legend-dot cal-legend-dot--booked"></i>Fully booked</span>' +
+        '<span><i class="cal-legend-dot cal-legend-dot--empty"></i>No slots</span>' +
       '</div>';
   }
 
@@ -137,9 +138,10 @@
   });
 
   function loadData(keepDate) {
+    var API = (window.DRIPDROPS_CONFIG && window.DRIPDROPS_CONFIG.API_BASE) || '';
     Promise.all([
-      fetch('/api/calendar', { headers: { 'Accept': 'application/json' } }),
-      fetch('/api/slots?available=1', { headers: { 'Accept': 'application/json' } })
+      fetch(API + '/api/calendar', { headers: { 'Accept': 'application/json' } }),
+      fetch(API + '/api/slots?available=1', { headers: { 'Accept': 'application/json' } })
     ]).then(function (responses) {
       if (!responses[0].ok || !responses[1].ok) throw new Error('API unavailable');
       return Promise.all([responses[0].json(), responses[1].json()]);
@@ -195,7 +197,8 @@
         note: form.elements.note.value,
         slotId: selectedId || undefined
       };
-      var res = await fetch('/api/bookings', {
+      var API = (window.DRIPDROPS_CONFIG && window.DRIPDROPS_CONFIG.API_BASE) || '';
+      var res = await fetch(API + '/api/bookings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)

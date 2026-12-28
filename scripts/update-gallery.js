@@ -96,7 +96,8 @@ const versions = {
   'assets/js/gallery-images.js': hash('assets/js/gallery-images.js'),
   'assets/js/posts.js': hash('assets/js/posts.js'),
   'assets/js/booking.js': hash('assets/js/booking.js'),
-  'assets/js/admin.js': hash('assets/js/admin.js')
+  'assets/js/admin.js': hash('assets/js/admin.js'),
+  'assets/js/config.js': hash('assets/js/config.js')
 };
 for (const page of ['index.html', 'about.html', 'gallery.html', 'service.html', 'contacts.html', 'admin.html']) {
   const file = path.join(root, page);
