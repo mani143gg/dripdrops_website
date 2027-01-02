@@ -45,7 +45,7 @@ In `.env`, set:
 When WhatsApp credentials are not set, bookings are still saved and slots marked unavailable, and the admin panel shows "WhatsApp not sent — WhatsApp not configured".
 
 ## Cloudflare + Vercel deployment (recommended for live)
-- **`cloudflare/`** holds the backend microservice: Cloudflare Worker (`cloudflare/src/index.js`), D1 database migration (`cloudflare/migrations/0001_init.sql`), R2 upload bucket binding, and `wrangler.toml`. It implements the same API as `server.js` — posts, slots, calendar, bookings, two-admin availability, WhatsApp webhook, and uploaded images — backed by D1 + R2. See `cloudflare/README.md` for step-by-step deployment.
+- **`cloudflare/`** holds the backend microservice: Cloudflare Worker (`cloudflare/src/index.js`), D1 database migrations (`cloudflare/migrations/`), and `wrangler.toml`. It implements the same API as `server.js` — posts, slots, calendar, bookings, two-admin availability, WhatsApp webhook, and uploaded images — backed by D1 only (gallery uploads stored as D1 BLOBs, no R2). See `cloudflare/README.md` for step-by-step deployment.
 - **`assets/js/config.js`** sets `window.DRIPDROPS_CONFIG.API_BASE`. Leave it `""` for same-origin/local Node, or set it to your Worker URL (`https://dripdrops-api.<subdomain>.workers.dev`) when deploying the static site to Vercel. Set `ALLOWED_ORIGINS` in `cloudflare/wrangler.toml` to your Vercel domain for cross-origin admin cookies.
 - Deploy the root folder to Vercel as a static site (`vercel.json` included); the static calendar colors distinguish **available** (green), **admin unavailable** (red, struck through), **fully booked** (amber), and **no slots** (grey).
 

@@ -6,14 +6,10 @@ compatibility_date = "2026-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "dripdrops-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "2e5358f-def0-46b8-8f05-e438382c595b"
 migrations_dir = "migrations"
 
-# R2 bucket for uploaded gallery post images: create with `npx wrangler r2 bucket create dripdrops-uploads`.
-[[r2_buckets]]
-binding = "UPLOADS"
-bucket_name = "dripdrops-uploads"
-
+# No R2 required: uploaded post images are stored as BLOBs in D1 (see migrations/0002_uploads.sql).
 # Public vars (non-secret). Set secrets with `npx wrangler secret put <NAME>`:
 # ADMIN_PASSWORD, SESSION_SECRET, WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID,
 # WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN, ADMIN_1_PHONE, ADMIN_2_PHONE

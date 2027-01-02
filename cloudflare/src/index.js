@@ -1,4 +1,4 @@
-// Drip Drops backend microservice — Cloudflare Worker + D1 + R2
+// Drip Drops backend microservice — Cloudflare Worker + D1 (no R2; uploads stored as D1 BLOBs)
 // Serves the same /api/... contract as the local Node server.js so the static
 // site (hosted on Vercel or GitHub Pages) can point at window.DRIPDROPS_CONFIG.API_BASE.
 
@@ -217,13 +217,13 @@ async function handle(request, env) {
     }
   }
 
-  // Uploaded post images stored in R2
+  // Uploaded post images stored in D1 (no R2)
   if (path.startsWith('/uploads/') && method === 'GET') {
     const key = decodeURIComponent(path.slice('/uploads/'.length));
-    const obj = await env.UPLOADS.get(key);
-    if (!obj) return json({ error: 'Not found' }, 404, h);
-    const headers = Object.assign({}, h, { 'Content-Type': obj.httpMetadata?.contentType || 'application/octet-stream', 'Cache-Control': 'public, max-age=86400' });
-    return new Response(obj.body, { status: 200, headers });
+    const row = await env.DB.prepare('SELECT content_type, data FROM uploads WHERE key = ?').bind(key).first();
+    if (!row) return json({ error: 'Not found' }, 404, h);
+    const headers = Object.assign({}, h, { 'Content-Type': row.content_type || 'application/octet-stream', 'Cache-Control': 'public, max-age=86400' });
+    return new Response(row.data, { status: 200, headers });
   }
 
   // Auth
@@ -325,9 +325,12 @@ async function handle(request, env) {
     if (!description) return json({ error: 'Description is required' }, 400, h);
     const images = [];
     for (const file of files.slice(0, 10)) {
+      if (file.size > 2 * 1024 * 1024) return json({ error: `Image "${file.name}" is too large. Please use images under 2 MB.` }, 400, h);
       const ext = (file.name.match(/\.[a-z0-9]+$/i) || ['.jpg'])[0].toLowerCase().replace(/[^a-z0-9.]/g, '');
       const key = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`;
-      await env.UPLOADS.put(key, await file.arrayBuffer(), { httpMetadata: { contentType: file.type } });
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      await env.DB.prepare('INSERT INTO uploads (key, content_type, data, created_at) VALUES (?, ?, ?, ?)')
+        .bind(key, file.type || 'application/octet-stream', bytes, nowIso()).run();
       images.push({ url: '/uploads/' + encodeURIComponent(key), name: file.name || key });
     }
     const post = { id: uid(), description, images, createdAt: nowIso(), published: true };
@@ -344,7 +347,7 @@ async function handle(request, env) {
     await env.DB.prepare('DELETE FROM posts WHERE id = ?').bind(m[1]).run();
     for (const img of safeJson(row.images_json, [])) {
       const key = pathToFileKey(img.url);
-      if (key) await env.UPLOADS.delete(key);
+      if (key) await env.DB.prepare('DELETE FROM uploads WHERE key = ?').bind(key).run();
     }
     return json({ ok: true }, 200, h);
   }
